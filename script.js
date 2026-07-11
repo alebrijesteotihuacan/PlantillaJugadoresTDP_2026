@@ -5,7 +5,11 @@
 const players = [
   { nombre: "Abdiel Monroy García", anio: 2008, posicion: "MC", categoria: "MEDIANO", foto: "Abdiel_Monroy_Garcia_2008_MC_MEDIANO.jpg" },
   { nombre: "Alexander Villanueva Huerta", anio: 2009, posicion: "DEF-CEN", categoria: "MENOR", foto: "Alexander_Villanueva_Huerta_2009_DEF-CEN_MENOR.jpg" },
-  { nombre: "Alexis Espinoza", anio: 2007, posicion: "DEL", categoria: "MAYOR", foto: "Alexis_Espinoza_2007_DEL_MAYOR.jpg" },
+  { nombre: "Brandon Moya", anio: null, posicion: "SIN POSICIÓN", categoria: "SIN CATEGORÍA", foto: null },
+  { nombre: "Gustavo Emeterio", anio: null, posicion: "SIN POSICIÓN", categoria: "SIN CATEGORÍA", foto: null },
+  { nombre: "Ángel López", anio: null, posicion: "SIN POSICIÓN", categoria: "SIN CATEGORÍA", foto: null },
+  { nombre: "Miguel Zamudio", anio: null, posicion: "SIN POSICIÓN", categoria: "SIN CATEGORÍA", foto: null },
+  { nombre: "José Miguel", anio: null, posicion: "SIN POSICIÓN", categoria: "SIN CATEGORÍA", foto: null },
   { nombre: "Bayron Mishell Mateos", anio: 2008, posicion: "VOL-MC", categoria: "MEDIANO", foto: "Bayron_Mishell_Mateos_2008_VOL-MC_MEDIANO.jpg" },
   { nombre: "César Alexis Varela", anio: 2009, posicion: "VOL-DEL", categoria: "MENOR", foto: "Cesar_Alexis_Varela_2009_VOL-DEL_MENOR.jpg" },
   { nombre: "César Giovani Lara", anio: 2009, posicion: "MC", categoria: "MENOR", foto: "Cesar_Giovani_Lara_2009_MC_Menor.jpg" },
@@ -81,20 +85,23 @@ function renderPlayers() {
   }
 
   rosterEl.innerHTML = filtered.map((p, i) => `
-    <article class="player-card" style="animation-delay: ${i * 0.05}s">
+    <article class="player-card${!p.foto ? ' player-card--pending' : ''}" style="animation-delay: ${i * 0.05}s">
       <div class="player-card__image-wrapper">
-        <img
-          class="player-card__image"
-          src="jugadores/${p.foto}"
-          alt="${p.nombre}"
-          loading="lazy"
-        >
-        <span class="player-card__category player-card__category--${p.categoria.toLowerCase()}">${p.categoria}</span>
+        ${p.foto
+          ? `<img class="player-card__image" src="jugadores/${p.foto}" alt="${p.nombre}" loading="lazy">`
+          : `<div class="player-card__placeholder">
+               <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                 <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v1.2c0 .66.54 1.2 1.2 1.2h16.8c.66 0 1.2-.54 1.2-1.2v-1.2c0-3.2-6.4-4.8-9.6-4.8z" fill="currentColor"/>
+               </svg>
+               <span>Sin foto</span>
+             </div>`
+        }
+        <span class="player-card__category player-card__category--${p.categoria === 'SIN CATEGORÍA' ? 'sin-categoria' : p.categoria.toLowerCase()}">${p.categoria}</span>
       </div>
       <div class="player-card__info">
         <h3 class="player-card__name">${p.nombre}</h3>
         <div class="player-card__meta">
-          <span class="player-card__position">${p.posicion}</span>
+          <span class="player-card__position${p.posicion === 'SIN POSICIÓN' ? ' player-card__position--pending' : ''}">${p.posicion}</span>
           <span class="player-card__year">${p.anio ? 'Nac. ' + p.anio : ''}</span>
         </div>
       </div>
